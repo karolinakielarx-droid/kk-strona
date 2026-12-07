@@ -21,11 +21,26 @@ const person = {
   ],
 };
 
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Karolina Kielar",
+  url: SITE_URL,
+  inLanguage: ["en", "pl"],
+  publisher: { "@type": "Person", name: "Karolina Kielar" },
+};
+
 export function JsonLd() {
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
+      />
+    </>
   );
 }

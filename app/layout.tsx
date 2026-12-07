@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import Script from "next/script";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_URL, UMAMI_WEBSITE_ID } from "@/lib/config";
@@ -12,6 +13,9 @@ export const metadata: Metadata = {
   },
   description:
     "I design digital products and brand experiences that are clear, bold and built around people.",
+  applicationName: "Karolina Kielar",
+  authors: [{ name: "Karolina Kielar", url: SITE_URL }],
+  creator: "Karolina Kielar",
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -28,11 +32,14 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const h = await headers();
+  const locale = h.get("x-locale") === "pl" ? "pl" : "en";
+
   return (
-    <html lang="en" className="js" suppressHydrationWarning>
+    <html lang={locale} className="js" suppressHydrationWarning>
       <head>
         <link
           rel="preload"
@@ -44,7 +51,7 @@ export default function RootLayout({
         {/* Before paint: intro-seen skips curtain; else black boot until React curtain hydrates */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var p=location.pathname;var home=p==='/'||p==='/pl'||p==='/pl/';if(sessionStorage.getItem('introSeen')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-seen');return}if(home)document.documentElement.classList.add('opn-boot')}catch(e){}})();`,
+            __html: `(function(){try{var p=location.pathname;if(p==='/pl'||p.indexOf('/pl/')===0)document.documentElement.lang='pl';var home=p==='/'||p==='/pl'||p==='/pl/';if(sessionStorage.getItem('introSeen')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-seen');return}if(home)document.documentElement.classList.add('opn-boot')}catch(e){}})();`,
           }}
         />
         <style

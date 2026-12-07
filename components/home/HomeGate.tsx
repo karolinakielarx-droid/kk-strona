@@ -9,14 +9,18 @@ type Props = {
   children: React.ReactNode;
 };
 
-/** Intro XOR site. */
+/**
+ * Intro is a fixed curtain over the site. Children always stay in the HTML
+ * so crawlers get full content (title, h1, copy, links) on first response.
+ */
 export function HomeGate({ locale, children }: Props) {
   const [showIntro, setShowIntro] = useState(true);
   const onDone = useCallback(() => setShowIntro(false), []);
 
-  return showIntro ? (
-    <HomeIntro locale={locale} onDone={onDone} />
-  ) : (
-    children
+  return (
+    <>
+      {showIntro ? <HomeIntro locale={locale} onDone={onDone} /> : null}
+      {children}
+    </>
   );
 }
