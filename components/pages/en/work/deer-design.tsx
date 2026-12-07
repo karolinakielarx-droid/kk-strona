@@ -1,0 +1,63 @@
+export default function DeerDesignPage() {
+  return (
+    <main id="main">
+      <section className="cs-hero">
+        <dl className="cs-meta reveal"><div><dt>Role</dt><dd>UI/UX Designer</dd></div><div><dt>Scope</dt><dd>UX/UI Design, Responsive Web Design</dd></div><div><dt>Client</dt><dd>Deer Design</dd></div><div><dt>Tools</dt><dd>Figma</dd></div></dl>
+        <div className="cs-ht"><h1 className="reveal">Deer Design</h1><p className="reveal" style={{'--d': '.08s'}}>A website redesign for Deer Design, a company specialising in interior design and turnkey finishing services. The project involved refining the homepage concept, designing the complete website and creating an interactive benefit calculator.</p></div>
+        <div className="cs-himg reveal"><img src="/assets/img/cases/deer-design/hero.webp" alt="Deer Design website on a smartphone" width={1312} height={400} /></div>
+      </section>
+
+      <section className="cs-sec cs-ov">
+        <div className="cs-l"><span className="eyebrow">Overview</span></div>
+        <div className="cs-c"><div className="cs-ov__b"><h2>About the project</h2><p>Deer Design specialises in interior design and turnkey finishing for apartments and houses. The company guides clients through the entire process, from initial design decisions and material selection to construction and the final handover. The existing website needed a complete redesign. It did not present the full range of services clearly enough or help visitors understand the finishing process. The new website was intended to introduce the brand and support the customer journey from the first visit to a potential enquiry.</p></div><div className="cs-ov__b"><h2>My approach</h2><p>I joined the project after the Discovery workshops had been completed. I took over the existing homepage concept and worked on several design iterations, discussing proposed solutions with the Deer Design team. Once the homepage was approved, I designed the remaining pages, extending the chosen direction across the entire website. I worked directly with the client's team, managing the design process alongside a Project Manager. Beyond the interface design, I also proposed UX improvements. One of them was a benefit calculator, allowing users to estimate their budget based on their choice of materials and finishing standards.</p></div><div className="cs-ov__b"><h2>Outcome</h2><p>The result was a redesigned website presenting Deer Design's services, projects and collaboration process. One of its key features was the benefit calculator, helping potential clients get an initial estimate for finishing their apartment or house.</p></div></div>
+      </section>
+
+      <section className="cs-sec cs-ch">
+        <div className="cs-l"><span className="eyebrow">Challenge & approach</span></div>
+        <div className="cs-c"><p className="cs-lead reveal">Deer Design needed a website that would organise its extensive offering and help visitors move from inspiration to a clear understanding of the services. The project involved rethinking the content structure, making the different services easier to navigate and introducing a tool that would help users estimate their finishing costs before contacting the company.</p><ol className="cs-steps"><li><span>01</span><h3>Homepage design</h3><p>Refining the existing homepage concept through multiple design iterations, presenting solutions and reviewing them with the Deer Design team.</p></li><li><span>02</span><h3>UX/UI design</h3><p>Designing the remaining website pages, organising content and extending the approved homepage direction across the entire website.</p></li><li><span>03</span><h3>Benefit calculator</h3><p>Designing an interactive benefit calculator that estimates interior finishing costs based on selected={true} materials and finishing standards.</p></li><li><span>04</span><h3>Responsive design</h3><p>Adapting the website for mobile devices using a mobile-first approach and considering different ways of accessing the content.</p></li></ol></div>
+      </section>
+
+      <section className="cs-sec cs-br">
+        <div className="cs-l"><span className="eyebrow">Brand identity</span></div>
+        <div className="cs-c"><p className="cs-intro reveal">The existing Deer Design identity was the starting point for the project. My goal was to retain the brand's character while giving the website a more refined and contemporary look. I went with a minimalist, classic direction built around black, beige and white. Restrained typography, subtle details and generous whitespace helped bring the main focus to the brand's work: the interiors themselves.</p>
+        <div className="cs-pal reveal"><div className="cs-pg"><p className="cs-swatch__n">Primary</p><ul className="cs-scale"><li style={{background: '#FCF8ED'}} className="is-light"><b>100</b><span>#FCF8ED</span></li><li style={{background: '#F9F0DC'}} className="is-light"><b>200</b><span>#F9F0DC</span></li><li style={{background: '#EFE0C5'}} className="is-light"><b>300</b><span>#EFE0C5</span></li><li style={{background: '#DFCBAF'}} className="is-light"><b>400</b><span>#DFCBAF</span></li><li style={{background: '#CBB090'}} className="is-light"><b>500</b><span>#CBB090</span></li><li style={{background: '#AE8B69'}} className="is-light"><b>600</b><span>#AE8B69</span></li><li style={{background: '#926948'}} className="is-dark"><b>700</b><span>#926948</span></li><li style={{background: '#754A2D'}} className="is-dark"><b>800</b><span>#754A2D</span></li><li style={{background: '#61341B'}} className="is-dark"><b>900</b><span>#61341B</span></li></ul></div><div className="cs-pg"><p className="cs-swatch__n">Secondary</p><ul className="cs-scale"><li style={{background: '#F3F3F3'}} className="is-light"><b>100</b><span>#F3F3F3</span></li><li style={{background: '#E7E7E7'}} className="is-light"><b>200</b><span>#E7E7E7</span></li><li style={{background: '#B7B7B7'}} className="is-light"><b>300</b><span>#B7B7B7</span></li><li style={{background: '#707070'}} className="is-dark"><b>400</b><span>#707070</span></li><li style={{background: '#121212'}} className="is-dark"><b>500</b><span>#121212</span></li><li style={{background: '#0F0D0D'}} className="is-dark"><b>600</b><span>#0F0D0D</span></li><li style={{background: '#0C0909'}} className="is-dark"><b>700</b><span>#0C0909</span></li><li style={{background: '#0A0506'}} className="is-dark"><b>800</b><span>#0A0506</span></li><li style={{background: '#080305'}} className="is-dark"><b>900</b><span>#080305</span></li></ul></div><div className="cs-pg"><p className="cs-swatch__n">Additional</p><ul className="cs-named"><li className="is-light" style={{background: '#FFFCF7'}}><b>Light-Beige</b><span>#FFFCF7</span></li><li className="" style={{background: '#383838'}}><b>Graphite</b><span>#383838</span></li><li className="is-light" style={{background: '#F1ECE3'}}><b>Beige</b><span>#F1ECE3</span></li></ul></div></div>
+        <div className="cs-type reveal"><p className="cs-tl">Typography · Primary typeface</p>
+      <div className="cs-type__g"><div className="cs-type__l"><span className="cs-aa" style={{fontFamily: '\'Poppins\',Manrope,sans-serif'}}>Aa</span><p className="cs-label" style={{fontFamily: '\'Poppins\',Manrope,sans-serif'}}>Poppins</p><p className="cs-abc" style={{fontFamily: '\'Poppins\',Manrope,sans-serif'}}>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789 !?@&%</p></div>
+      <ul className="cs-type__r"><li><span className="cs-w">400 · REGULAR</span><p style={{fontFamily: '\'Poppins\',var(--f-sans,Manrope),sans-serif', fontWeight: '400'}}>Poczuj magię codziennego życia w unikatowym wnętrzu</p></li></ul></div></div></div>
+      </section>
+
+      <section className="cs-sec cs-use">
+        <div className="cs-l"><span className="eyebrow">Brand in use</span></div>
+        <div className="cs-c"><p className="cs-intro reveal">The presentation of completed projects played an important role in the website design. Photography and video were given plenty of space, while information about services, the collaboration process and showrooms was organised into dedicated sections. One of the key interface features was the benefit calculator. I designed it to show users how their choice of materials and finishing standards could affect the estimated budget. This gives visitors a way to plan their investment before getting in touch with Deer Design. The project also included responsive layouts, multimedia components and integrations planned for implementation.</p></div>
+      </section>
+      <section className="cs-grid" aria-label="Selected screens">
+        <img className="cs-cover" src="/assets/img/cases/deer-design/a1.webp" srcSet="/assets/img/cases/deer-design/a1-800.webp 800w, /assets/img/cases/deer-design/a1-1200.webp 1200w, /assets/img/cases/deer-design/a1.webp 1376w" sizes="(max-width:900px) 100vw, 1200px" alt="Deer Design — project overview" width={1376} height={740} loading="lazy" decoding="async" />
+        <img src="/assets/img/cases/deer-design/a2.webp" alt="Deer Design — selected={true} screen 1" width={676} height={400} loading="lazy" decoding="async" /><img src="/assets/img/cases/deer-design/a3.webp" alt="Deer Design — selected={true} screen 2" width={676} height={400} loading="lazy" decoding="async" /><img src="/assets/img/cases/deer-design/a4.webp" alt="Deer Design — selected={true} screen 3" width={676} height={400} loading="lazy" decoding="async" /><img src="/assets/img/cases/deer-design/a5.webp" alt="Deer Design — selected={true} screen 4" width={676} height={400} loading="lazy" decoding="async" /><img src="/assets/img/cases/deer-design/a6.webp" alt="Deer Design — selected={true} screen 5" width={676} height={400} loading="lazy" decoding="async" /><img src="/assets/img/cases/deer-design/a7.webp" alt="Deer Design — selected={true} screen 6" width={676} height={400} loading="lazy" decoding="async" />
+      </section>
+
+      <section className="cs-sec cs-out">
+        <div className="cs-l"><span className="eyebrow">Outcome</span></div>
+        <div className="cs-c"><ul className="cs-list reveal"><li>A redesigned website structure and interface for Deer Design</li><li>An approved homepage concept extended into a complete website</li><li>A benefit calculator to help users plan their finishing budget</li><li>A clearer presentation of services for individual and business clients</li><li>Responsive design built around a mobile-first approach</li><li>A website showcasing projects, showrooms and the Deer Design collaboration process.</li></ul><figure className="cs-q reveal"><blockquote>“The new website needed to meet several key goals: a modern design using our signature shades of black, beige and white, improved responsiveness through a mobile-first approach and a clearer presentation of our services.”</blockquote><figcaption>Dorota Rakowska — Marketing Manager, Deer Group</figcaption></figure></div>
+      </section>
+
+      <a className="cs-next" href="/work/partners">
+        <span className="cs-next__t"><small>Next project</small><b>&Partners</b></span>
+        <span className="cs-next__i"><img width={1100} height={824} src="/assets/img/work/partners.webp" srcSet="/assets/img/work/partners-700.webp 700w, /assets/img/work/partners.webp 1100w" sizes="110px" alt="" loading="lazy" /></span>
+        <span className="cs-next__a" aria-hidden="true"><svg width={16} height={16} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7"/></svg></span>
+      </a>
+
+      <section className="cta cta--page" id="contact">
+        <div className="hero__bg" aria-hidden="true"><i className="blob blob--red"></i><i className="blob blob--gold"></i><i className="blob blob--pink"></i><i className="blob blob--orange" style={{left: '20%', top: '30%'}}></i></div>
+        <div className="hero__grain" aria-hidden="true"></div>
+        <div className="cta__card reveal">
+          <div className="portrait"><img width={1000} height={1355} src="/assets/img/portrait.webp" srcSet="/assets/img/portrait-480.webp 480w, /assets/img/portrait-800.webp 800w, /assets/img/portrait.webp 1000w" sizes="(max-width:720px) 42vw, 280px" alt="Karolina Kielar" loading="lazy" /><span>Karo</span></div>
+          <div className="cta__text">
+            <span className="avail--chip"><i className="dot"></i>Available for projects</span>
+            <h2>Have a project in mind? Let’s make it happen.</h2>
+            <a className="btn btn--dark" href="mailto:karolinakielarx@gmail.com" style={{padding: '0 28px'}}>Email me</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

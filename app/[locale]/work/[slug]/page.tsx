@@ -1,7 +1,6 @@
 import { SiteShell } from "@/components/layout/SiteShell";
-import { HtmlFragment } from "@/components/content/HtmlFragment";
+import { CaseStudyPage } from "@/components/pages/CaseStudyPage";
 import { CaseJsonLd } from "@/components/seo/CaseJsonLd";
-import { readPageHtml } from "@/lib/content";
 import { buildCaseMetadata } from "@/lib/seo/build";
 import { CASE_SLUGS, type CaseSlug } from "@/lib/config";
 import type { Locale } from "@/lib/i18n";
@@ -28,11 +27,10 @@ export default async function CasePage({ params }: Props) {
   const { locale, slug } = await params;
   if (locale !== "en" && locale !== "pl") notFound();
   if (!CASE_SLUGS.includes(slug as CaseSlug)) notFound();
-  const html = readPageHtml(locale, `work/${slug}`);
   return (
     <SiteShell locale={locale} path={`work/${slug}`} current="work">
       <CaseJsonLd locale={locale} slug={slug as CaseSlug} />
-      <HtmlFragment html={html} />
+      <CaseStudyPage locale={locale} slug={slug as CaseSlug} />
     </SiteShell>
   );
 }

@@ -1,6 +1,5 @@
 import { SiteShell } from "@/components/layout/SiteShell";
-import { HtmlFragment } from "@/components/content/HtmlFragment";
-import { readPageHtml } from "@/lib/content";
+import { PrivacyPage } from "@/components/pages/PrivacyPage";
 import { buildMetadata } from "@/lib/seo/build";
 import type { Locale } from "@/lib/i18n";
 import { notFound } from "next/navigation";
@@ -21,14 +20,9 @@ export async function generateMetadata({ params }: Props) {
 export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (locale !== "en" && locale !== "pl") notFound();
-  const html = readPageHtml(locale as Locale, "privacy");
   return (
-    <SiteShell
-      locale={locale as Locale}
-      path="privacy"
-      current={null}
-    >
-      <HtmlFragment html={html} />
+    <SiteShell locale={locale as Locale} path="privacy">
+      <PrivacyPage locale={locale as Locale} />
     </SiteShell>
   );
 }

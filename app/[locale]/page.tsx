@@ -1,7 +1,6 @@
 import { HomeGate } from "@/components/home/HomeGate";
 import { SiteShell } from "@/components/layout/SiteShell";
-import { HtmlFragment } from "@/components/content/HtmlFragment";
-import { readPageHtml } from "@/lib/content";
+import { HomePage } from "@/components/pages/HomePage";
 import { buildMetadata } from "@/lib/seo/build";
 import type { Locale } from "@/lib/i18n";
 import { notFound } from "next/navigation";
@@ -21,7 +20,6 @@ export async function generateMetadata({ params }: Props) {
 export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (locale !== "en" && locale !== "pl") notFound();
-  const html = readPageHtml(locale as Locale, "home");
   return (
     <HomeGate locale={locale as Locale}>
       <SiteShell locale={locale as Locale} path="" current={null} lab>
@@ -31,7 +29,7 @@ export default async function Page({ params }: Props) {
           as="image"
           type="image/webp"
         />
-        <HtmlFragment html={html} />
+        <HomePage locale={locale as Locale} />
       </SiteShell>
     </HomeGate>
   );

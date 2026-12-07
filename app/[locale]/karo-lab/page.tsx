@@ -1,6 +1,5 @@
 import { SiteShell } from "@/components/layout/SiteShell";
-import { HtmlFragment } from "@/components/content/HtmlFragment";
-import { readPageHtml } from "@/lib/content";
+import { KaroLabPage } from "@/components/pages/KaroLabPage";
 import { buildMetadata } from "@/lib/seo/build";
 import type { Locale } from "@/lib/i18n";
 import { notFound } from "next/navigation";
@@ -21,7 +20,6 @@ export async function generateMetadata({ params }: Props) {
 export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (locale !== "en" && locale !== "pl") notFound();
-  const html = readPageHtml(locale as Locale, "karo-lab");
   return (
     <SiteShell
       locale={locale as Locale}
@@ -35,7 +33,7 @@ export default async function Page({ params }: Props) {
         as="image"
         type="image/webp"
       />
-      <HtmlFragment html={html} />
+      <KaroLabPage locale={locale as Locale} />
     </SiteShell>
   );
 }

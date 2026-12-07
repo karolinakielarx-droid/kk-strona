@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/SiteShell";
-import { HtmlFragment } from "@/components/content/HtmlFragment";
-import { readPageHtml } from "@/lib/content";
+import { NotFoundPage } from "@/components/pages/NotFoundPage";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
@@ -11,7 +10,6 @@ export const metadata: Metadata = {
 
 /** Global 404 — root layout has no `<html>`, so this document must be complete. */
 export default function NotFound() {
-  const html = readPageHtml("en", "404");
   return (
     <html lang="en" className="js">
       <head>
@@ -19,7 +17,7 @@ export default function NotFound() {
       </head>
       <body>
         <SiteShell locale="en" path="" lab={false}>
-          <HtmlFragment html={html} />
+          <NotFoundPage locale="en" />
         </SiteShell>
       </body>
     </html>
