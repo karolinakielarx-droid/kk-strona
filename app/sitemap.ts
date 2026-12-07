@@ -10,6 +10,14 @@ const staticPaths = [
   { path: "privacy", priority: 0.3, changeFrequency: "yearly" as const },
 ];
 
+function languagesFor(path: string) {
+  return {
+    en: `${SITE_URL}${localePath("en", path)}`,
+    pl: `${SITE_URL}${localePath("pl", path)}`,
+    "x-default": `${SITE_URL}${localePath("en", path)}`,
+  };
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const entries: MetadataRoute.Sitemap = [];
@@ -21,14 +29,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: now,
         changeFrequency: page.changeFrequency,
         priority: page.priority,
+        alternates: { languages: languagesFor(page.path) },
       });
     }
     for (const slug of CASE_SLUGS) {
+      const path = `work/${slug}`;
       entries.push({
-        url: `${SITE_URL}${localePath(locale, `work/${slug}`)}`,
+        url: `${SITE_URL}${localePath(locale, path)}`,
         lastModified: now,
         changeFrequency: "monthly",
         priority: 0.8,
+        alternates: { languages: languagesFor(path) },
       });
     }
   }

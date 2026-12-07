@@ -113,6 +113,7 @@ export function SiteHeader({ locale, path = "", current = null }: Props) {
                 stroke="currentColor"
                 strokeWidth="1.8"
                 strokeLinecap="round"
+                aria-hidden="true"
               >
                 <path d="M3 6h18M3 12h18M3 18h18" />
               </svg>

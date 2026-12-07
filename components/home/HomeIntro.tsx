@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 import type { Locale } from "@/lib/i18n";
 
 declare global {
@@ -22,6 +22,7 @@ let playState: "idle" | "running" | "done" = "idle";
  */
 export function HomeIntro({ locale, onDone }: Props) {
   const skip = locale === "pl" ? "Pomiń" : "Skip";
+  const skipRef = useRef<HTMLButtonElement>(null);
 
   useLayoutEffect(() => {
     document.documentElement.classList.remove("opn-boot");
@@ -61,12 +62,20 @@ export function HomeIntro({ locale, onDone }: Props) {
     document.querySelectorAll(".opn-js").forEach((x) => x.remove());
     const el = document.createElement("div");
     el.className = "opn opn-js";
-    el.setAttribute("role", "presentation");
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.setAttribute(
+      "aria-label",
+      locale === "pl" ? "Introdukcja strony" : "Site introduction",
+    );
     el.style.cssText =
       "position:fixed;inset:0;z-index:2147483646;background:#121212;color:#fff";
     el.innerHTML = `<div class="opn__w" aria-hidden="true"><span>K</span><span>A</span><span>R</span><span>O</span></div><button type="button" class="opn__skip">${skip}</button>`;
     document.body.appendChild(el);
     document.documentElement.classList.add("opn-on");
+
+    const skipBtn = el.querySelector<HTMLButtonElement>(".opn__skip");
+    skipBtn?.focus({ preventScroll: true });
 
     const done = new Promise<void>((res) => {
       let ended = false;
@@ -75,7 +84,6 @@ export function HomeIntro({ locale, onDone }: Props) {
         ended = true;
         el.classList.add("out");
         playState = "done";
-        /* Unlock scroll as soon as the curtain exits — don't wait for the slide. */
         document.documentElement.classList.remove("opn-on");
         document.documentElement.classList.add("intro-seen");
         onDone();
@@ -102,7 +110,6 @@ export function HomeIntro({ locale, onDone }: Props) {
       const set = (i: number, p: [number, number]) => {
         L[i].style.translate = `${p[0]}px ${p[1]}px`;
       };
-      /* Corners first (still opacity:0), then .go reveals — no “KARO in a row” flash */
       L.forEach((_, i) => set(i, pos[i][0]));
       el.getBoundingClientRect();
       el.classList.add("go");
@@ -115,16 +122,25 @@ export function HomeIntro({ locale, onDone }: Props) {
       });
       setTimeout(end, 4900);
       el.addEventListener("click", end);
+      skipBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        end();
+      });
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") end();
+      });
     });
 
     window.__kkIntro = { done };
-  }, [onDone, skip]);
+  }, [onDone, skip, locale]);
 
   return (
     <div
       id="home-intro"
       className="opn"
-      role="presentation"
+      role="dialog"
+      aria-modal="true"
+      aria-label={locale === "pl" ? "Introdukcja strony" : "Site introduction"}
       style={{
         position: "fixed",
         inset: 0,
@@ -139,7 +155,7 @@ export function HomeIntro({ locale, onDone }: Props) {
         <span>R</span>
         <span>O</span>
       </div>
-      <button type="button" className="opn__skip">
+      <button ref={skipRef} type="button" className="opn__skip">
         {skip}
       </button>
     </div>

@@ -24,7 +24,13 @@ export default async function Page({ params }: Props) {
   const html = readPageHtml(locale as Locale, "home");
   return (
     <HomeGate locale={locale as Locale}>
-      <SiteShell locale={locale as Locale} path="" current={null}>
+      <SiteShell locale={locale as Locale} path="" current={null} lab>
+        <link
+          rel="preload"
+          href="/assets/img/karolab-hero.webp"
+          as="image"
+          type="image/webp"
+        />
         <HtmlFragment html={html} />
       </SiteShell>
     </HomeGate>

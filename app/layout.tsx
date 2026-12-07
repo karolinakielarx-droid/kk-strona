@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { headers } from "next/headers";
-import Script from "next/script";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { SITE_URL, UMAMI_WEBSITE_ID } from "@/lib/config";
+import { SITE_URL } from "@/lib/config";
 import "@/styles/global.css";
 
 export const metadata: Metadata = {
@@ -32,46 +29,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default async function RootLayout({
+/** Locale segment owns `<html lang>` so PL/EN static HTML is correct without JS. */
+export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const h = await headers();
-  const locale = h.get("x-locale") === "pl" ? "pl" : "en";
-
-  return (
-    <html lang={locale} className="js" suppressHydrationWarning>
-      <head>
-        <link
-          rel="preload"
-          href="/assets/fonts/Manrope-var.woff"
-          as="font"
-          type="font/woff"
-          crossOrigin="anonymous"
-        />
-        {/* Before paint: intro-seen skips curtain; else black boot until React curtain hydrates */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var p=location.pathname;if(p==='/pl'||p.indexOf('/pl/')===0)document.documentElement.lang='pl';var home=p==='/'||p==='/pl'||p==='/pl/';if(sessionStorage.getItem('introSeen')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-seen');return}if(home)document.documentElement.classList.add('opn-boot')}catch(e){}})();`,
-          }}
-        />
-        <style
-          dangerouslySetInnerHTML={{
-            __html: `html.opn-boot,html.opn-boot body{background:#121212!important}html.intro-seen #home-intro{display:none!important}`,
-          }}
-        />
-        <noscript>
-          <style>{`.reveal,.reveal-fade{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-        <JsonLd />
-        <Script
-          src="https://cloud.umami.is/script.js"
-          data-website-id={UMAMI_WEBSITE_ID}
-          data-do-not-track="true"
-          strategy="afterInteractive"
-          defer
-        />
-      </head>
-      <body>{children}</body>
-    </html>
-  );
+  return children;
 }

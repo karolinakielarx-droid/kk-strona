@@ -1,5 +1,6 @@
 import { SiteShell } from "@/components/layout/SiteShell";
 import { HtmlFragment } from "@/components/content/HtmlFragment";
+import { FaqJsonLd } from "@/components/seo/FaqJsonLd";
 import { readPageHtml } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo/build";
 import type { Locale } from "@/lib/i18n";
@@ -28,6 +29,7 @@ export default async function Page({ params }: Props) {
       path="about"
       current={"about"}
     >
+      <FaqJsonLd locale={locale as Locale} />
       <HtmlFragment html={html} />
     </SiteShell>
   );

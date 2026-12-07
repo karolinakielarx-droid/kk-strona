@@ -27,6 +27,7 @@ export default async function Page({ params }: Props) {
       locale={locale as Locale}
       path="karo-lab"
       current="karo-lab"
+      lab
     >
       <link
         rel="preload"

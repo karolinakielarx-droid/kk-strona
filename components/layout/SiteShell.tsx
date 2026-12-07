@@ -9,14 +9,17 @@ type Props = {
   locale: Locale;
   path?: string;
   current?: "work" | "about" | "karo-lab" | null;
+  /** Load lab modal + lab.js (home + karo-lab only). */
+  lab?: boolean;
   children: React.ReactNode;
 };
 
-/** Site chrome: header, menu, page body, footer, lab modal, legacy scripts. */
+/** Site chrome: header, menu, page body, footer, optional lab, legacy scripts. */
 export function SiteShell({
   locale,
   path = "",
   current = null,
+  lab = false,
   children,
 }: Props) {
   return (
@@ -25,8 +28,8 @@ export function SiteShell({
       <MobileMenu locale={locale} path={path} />
       {children}
       <SiteFooter locale={locale} />
-      <LabModal locale={locale} />
-      <SiteScripts />
+      {lab ? <LabModal locale={locale} /> : null}
+      <SiteScripts lab={lab} />
     </>
   );
 }

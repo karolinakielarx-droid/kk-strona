@@ -60,8 +60,7 @@
     }
   }
 
-  /* wszystkie zdjęcia pobieramy od razu; animacje wejścia startują dopiero, gdy obrazy są zdekodowane — bez „wskakiwania” zdjęć w trakcie ruchu */
-  $$('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+  /* Decode images inside a reveal target before animating — keep native lazy loading */
   const imgReady = (el) => {
     const imgs = [...el.querySelectorAll('img')];
     if (!imgs.length) return Promise.resolve();
@@ -76,18 +75,40 @@
     els.forEach(el => io.observe(el));
   } else els.forEach(el => el.classList.add('in'));
 
-  /* mobile menu */
+  /* mobile menu — focus trap + restore focus to burger */
   const menu = $('#menu'), burger = $('#burger');
+  const menuFocusables = () => $$('a,button',[menu]).filter(el => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true');
   const setMenu = (o) => {
+    if (!menu || !burger) return;
     menu.classList.toggle('open', o);
     menu.setAttribute('aria-hidden', String(!o));
     burger.setAttribute('aria-expanded', String(o));
     document.body.style.overflow = o ? 'hidden' : '';
+    const main = $('#main');
+    if (main) {
+      if (o) main.setAttribute('inert', '');
+      else main.removeAttribute('inert');
+    }
+    if (o) {
+      const first = menuFocusables()[0] || $('#menuClose');
+      first && first.focus();
+    } else {
+      burger.focus({ preventScroll: true });
+    }
   };
   burger && burger.addEventListener('click', () => setMenu(true));
   $('#menuClose') && $('#menuClose').addEventListener('click', () => setMenu(false));
   $$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  addEventListener('keydown', e => {
+    if (!menu || !menu.classList.contains('open')) return;
+    if (e.key === 'Escape') { setMenu(false); return; }
+    if (e.key !== 'Tab') return;
+    const list = menuFocusables();
+    if (!list.length) return;
+    const first = list[0], last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   /* client logos marquee: shows only when the logo strip exists */
   const logos = $('#logos'), li = $('#logosImg');
@@ -180,7 +201,30 @@
   }
 
   /* About: FAQ accordion */
-  $$('.faq__i').forEach(it => { const b = $('button', it); b.addEventListener('click', () => { const open = !it.classList.contains('is-open'); $$('.faq__i').forEach(o => { o.classList.remove('is-open'); $('button', o).setAttribute('aria-expanded', 'false'); }); if (open) { it.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); } }); });
+  const syncFaq = (it, open) => {
+    const b = $('button', it);
+    const panel = $('.faq__a', it);
+    it.classList.toggle('is-open', open);
+    b.setAttribute('aria-expanded', String(open));
+    if (panel) {
+      if (open) panel.removeAttribute('hidden');
+      else panel.setAttribute('hidden', '');
+    }
+  };
+  $$('.faq__i').forEach(it => {
+    const b = $('button', it);
+    const panel = $('.faq__a', it);
+    if (b && panel && !panel.getAttribute('aria-labelledby')) {
+      if (!b.id) b.id = (panel.id || 'faq') + '-btn';
+      panel.setAttribute('aria-labelledby', b.id);
+    }
+    syncFaq(it, it.classList.contains('is-open'));
+    b.addEventListener('click', () => {
+      const open = !it.classList.contains('is-open');
+      $$('.faq__i').forEach(o => syncFaq(o, false));
+      if (open) syncFaq(it, true);
+    });
+  });
 
   /* KARO LAB: scale tile illustrations with their column */
   const lts = $$('.lt');

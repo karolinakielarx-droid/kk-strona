@@ -1,5 +1,6 @@
 import { SiteShell } from "@/components/layout/SiteShell";
 import { HtmlFragment } from "@/components/content/HtmlFragment";
+import { CaseJsonLd } from "@/components/seo/CaseJsonLd";
 import { readPageHtml } from "@/lib/content";
 import { buildCaseMetadata } from "@/lib/seo/build";
 import { CASE_SLUGS, type CaseSlug } from "@/lib/config";
@@ -30,6 +31,7 @@ export default async function CasePage({ params }: Props) {
   const html = readPageHtml(locale, `work/${slug}`);
   return (
     <SiteShell locale={locale} path={`work/${slug}`} current="work">
+      <CaseJsonLd locale={locale} slug={slug as CaseSlug} />
       <HtmlFragment html={html} />
     </SiteShell>
   );
